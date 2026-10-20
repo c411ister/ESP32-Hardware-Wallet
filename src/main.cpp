@@ -1,4 +1,6 @@
 #include <Arduino.h>
+#include "crypto.h"
+
 
 //checks if the data is hexadecimal.
 bool isValidHex(String data){
@@ -16,6 +18,16 @@ void setup(){
   Serial.begin(115200);
   Serial.setTimeout(1000);
   
+  delay(1000);
+
+  if(generateKeyPair()){
+    Serial.println("SECP256K1_SUCCESS");
+  }
+
+  else{
+    Serial.println("SECP256K1_ERROR");
+  }
+
 }
 
 void loop(){
