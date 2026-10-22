@@ -50,3 +50,22 @@ bool generateKeyPair(){
 
     return result == 0;
 }
+
+
+bool getPublicKey(unsigned char *buffer){
+    //to learn how many bytes the function writes to the buffer
+    size_t olen = 0;
+
+    int result = mbedtls_ecp_point_write_binary(
+        //keyPair.grp and keyPair.Q are members of the mbedtls_ecp_keypair structure
+        &keyPair.grp,
+        &keyPair.Q,
+        MBEDTLS_ECP_PF_COMPRESSED, //33bytes
+        &olen,
+        buffer,
+        33
+    );
+
+    return result == 0;
+
+}

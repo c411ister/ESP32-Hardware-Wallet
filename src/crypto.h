@@ -5,5 +5,7 @@
 
 bool generateKeyPair();
 
+bool getPublicKey(unsigned char *buffer);
+
 #endif
 
