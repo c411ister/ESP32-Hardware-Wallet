@@ -6,6 +6,7 @@
 bool generateKeyPair();
 
 bool getPublicKey(unsigned char *buffer);
-
+bool initCrypto();
+bool signHash(const unsigned char *hash, unsigned char *signature);
 #endif
 
